@@ -1,0 +1,88 @@
+﻿@model AniTrack_AnimeTracker.Models.Anime
+
+@{
+    ViewData["Title"] = "Edit Anime";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-primary text-white text-center py-3 rounded-top">
+                    <h3 class="mb-0 fw-bold">
+                        <i class="bi bi-pencil-square me-2"></i>Edit Anime
+                    </h3>
+                </div>
+                
+                <div class="card-body p-4">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded" role="alert"></div>
+                        
+                        <input type="hidden" asp-for="Id" />
+                        
+                        <div class="form-group mb-3">
+                            <label asp-for="Title" class="form-label fw-semibold text-secondary">Anime Title <span class="text-danger">*</span></label>
+                            <input asp-for="Title" class="form-control form-control-lg bg-light" />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Genre" class="form-label fw-semibold text-secondary">Genre</label>
+                            <input asp-for="Genre" class="form-control bg-light" />
+                            <span asp-validation-for="Genre" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="CurrentEpisode" class="form-label fw-semibold text-secondary">Current Episode</label>
+                                    <input asp-for="CurrentEpisode" class="form-control bg-light" type="number" min="0" />
+                                    <span asp-validation-for="CurrentEpisode" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mt-3 mt-md-0">
+                                <div class="form-group">
+                                    <label asp-for="TotalEpisodes" class="form-label fw-semibold text-secondary">Total Episodes</label>
+                                    <input asp-for="TotalEpisodes" class="form-control bg-light" type="number" min="0" />
+                                    <span asp-validation-for="TotalEpisodes" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="Rating" class="form-label fw-semibold text-secondary">Rating (1-10)</label>
+                                    <input asp-for="Rating" class="form-control bg-light" type="number" min="1" max="10" />
+                                    <span asp-validation-for="Rating" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mt-3 mt-md-0">
+                                <div class="form-group">
+                                    <label asp-for="Status" class="form-label fw-semibold text-secondary">Watch Status</label>
+                                    <select asp-for="Status" class="form-select bg-light fw-bold text-primary" asp-items="Html.GetEnumSelectList<AniTrack_AnimeTracker.Models.WatchStatus>()"></select>
+                                    <span asp-validation-for="Status" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end border-top pt-3">
+                            <a asp-action="ShowAll" class="btn btn-outline-secondary px-4 me-md-2">
+                                Cancel
+                            </a>
+                            <button type="submit" class="btn btn-warning px-5 fw-bold shadow-sm">
+                                Update Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

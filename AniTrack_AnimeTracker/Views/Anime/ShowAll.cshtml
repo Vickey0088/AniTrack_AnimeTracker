@@ -1,0 +1,92 @@
+﻿@model IEnumerable<AniTrack_AnimeTracker.Models.Anime>
+
+@{
+    ViewData["Title"] = "My Anime Watchlist";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-5 fw-bold text-primary">My Watchlist</h1>
+        <a asp-action="Add" class="btn btn-lg btn-success shadow-sm">
+            <i class="bi bi-plus-circle"></i> Add New Anime
+        </a>
+    </div>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow border-0 hover-shadow" style="transition: transform 0.3s;">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title fw-bold mb-0 text-truncate" style="max-width: 70%;">
+                                @item.Title
+                            </h5>
+                            @{
+                                var badgeClass = item.Status.ToString() switch
+                                {
+                                    "Watching" => "bg-warning text-dark",
+                                    "Completed" => "bg-success",
+                                    "PlanToWatch" => "bg-info text-dark",
+                                    "Dropped" => "bg-danger",
+                                    _ => "bg-secondary"
+                                };
+                            }
+                            <span class="badge @badgeClass">@item.Status</span>
+                        </div>
+
+                        <h6 class="card-subtitle mb-3 text-muted italic">
+                            <i class="bi bi-tag"></i> @item.Genre
+                        </h6>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span>Progress</span>
+                                <span>@item.CurrentEpisode / @(item.TotalEpisodes ?? 0) Eps</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                @{
+                                    var percentage = item.TotalEpisodes > 0 ? (item.CurrentEpisode * 100 / item.TotalEpisodes) : 0;
+                                }
+                                <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                     role="progressbar" 
+                                     style="width: @percentage%"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="text-warning fw-bold">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= (item.Rating / 2)) { <span>★</span> }
+                                    else { <span class="text-muted">☆</span> }
+                                }
+                            </span>
+                            <span class="ms-2 text-muted small">(@item.Rating/10)</span>
+                        </div>
+                    </div>
+
+                    <div class="card-footer bg-transparent border-0 d-flex justify-content-between pb-3">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm px-4">
+                            Edit
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm px-4">
+                            Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    /* Card par hover effect ke liye */
+    .hover-shadow:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+    }
+    body {
+        background-color: #f8f9fa; /* Light grey background for professional look */
+    }
+</style>
